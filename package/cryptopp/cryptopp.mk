@@ -66,12 +66,12 @@ endef
 
 define CRYPTOPP_INSTALL_TARGET_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) PREFIX=/usr DESTDIR=$(TARGET_DIR) \
-		LDCONFIG=/bin/true install-lib
+		LDCONFIG=true install-lib
 endef
 
 define CRYPTOPP_INSTALL_STAGING_CMDS
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) PREFIX=/usr DESTDIR=$(STAGING_DIR) \
-		LDCONFIG=/bin/true install-lib
+		LDCONFIG=true install-lib
 endef
 
 $(eval $(generic-package))

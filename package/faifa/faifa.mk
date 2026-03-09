@@ -25,7 +25,7 @@ FAIFA_PRE_CONFIGURE_HOOKS += FAIFA_RUN_AUTOGEN
 define FAIFA_INSTALL_TARGET_CMDS
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D) \
 		PREFIX=/usr \
-		STRIP=/bin/true \
+		STRIP=true \
 		DESTDIR=$(TARGET_DIR) \
 		install
 endef
@@ -33,7 +33,7 @@ endef
 define FAIFA_INSTALL_STAGING_CMDS
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D) \
 		PREFIX=/usr \
-		STRIP=/bin/true \
+		STRIP=true \
 		DESTDIR=$(STAGING_DIR) \
 		install
 endef

@@ -44,7 +44,7 @@ define HEIRLOOM_MAILX_INSTALL_TARGET_CMDS
 	$(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D) \
 		PREFIX=/usr \
 		UCBINSTALL=$(INSTALL) \
-		STRIP=/bin/true \
+		STRIP=true \
 		DESTDIR=$(TARGET_DIR) \
 		install
 endef

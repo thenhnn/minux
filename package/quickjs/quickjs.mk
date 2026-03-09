@@ -28,7 +28,7 @@ define QUICKJS_INSTALL_STAGING_CMDS
 		CROSS_PREFIX="$(TARGET_CROSS)" \
 		EXTRA_LIBS="$(QUICKJS_EXTRA_LIBS)" \
 		DESTDIR=$(STAGING_DIR) \
-		STRIP=/bin/true \
+		STRIP=true \
 		PREFIX=/usr \
 		install
 endef
@@ -38,7 +38,7 @@ define QUICKJS_INSTALL_TARGET_CMDS
 		CROSS_PREFIX="$(TARGET_CROSS)" \
 		EXTRA_LIBS="$(QUICKJS_EXTRA_LIBS)" \
 		DESTDIR=$(TARGET_DIR) \
-		STRIP=/bin/true \
+		STRIP=true \
 		PREFIX=/usr \
 		install
 endef

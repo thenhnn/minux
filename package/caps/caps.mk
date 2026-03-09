@@ -20,7 +20,7 @@ CAPS_MAKE_ENV = \
 # caps Makefile uses CC and CFLAGS, but for C++
 CAPS_MAKE_OPTS = \
 	CC="$(TARGET_CXX)" \
-	STRIP=/bin/true
+	STRIP=true
 
 define CAPS_BUILD_CMDS
 	$(CAPS_MAKE_ENV) $(MAKE) $(CAPS_MAKE_OPTS) all -C $(@D)

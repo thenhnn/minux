@@ -48,6 +48,14 @@ endef
 LIBTOOL_PRE_CONFIGURE_HOOKS += LIBTOOL_AVOID_AUTORECONF_HOOK
 HOST_LIBTOOL_PRE_CONFIGURE_HOOKS += LIBTOOL_AVOID_AUTORECONF_HOOK
 
+define LIBTOOL_FIX_HOST_FILE_PATHS_HOOK
+	$(SED) 's#\/usr\/bin\/file#file#g' $(HOST_DIR)/bin/libtool
+	$(SED) 's#\/usr\/bin\/file#file#g' $(HOST_DIR)/share/libtool/configure
+	$(SED) 's#\/usr\/bin\/file#file#g' $(HOST_DIR)/share/libtool/build-aux/ltmain.sh
+	$(SED) 's#\/usr\/bin\/file#file#g' $(HOST_DIR)/share/aclocal/libtool.m4
+endef
+HOST_LIBTOOL_POST_INSTALL_HOOKS += LIBTOOL_FIX_HOST_FILE_PATHS_HOOK
+
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))
 

@@ -728,9 +728,11 @@ host-finalize: $(PACKAGES) $(HOST_DIR) $(HOST_DIR_SYMLINK)
 	@$(call MESSAGE,"Finalizing host directory")
 	$(call per-package-rsync,$(sort $(PACKAGES)),host,$(HOST_DIR),copy)
 	$(Q)PARALLEL_JOBS=$(PARALLEL_JOBS) \
+		PATCHELF=patchelf \
 		PER_PACKAGE_DIR=$(PER_PACKAGE_DIR) \
 		$(TOPDIR)/support/scripts/fix-rpath host
 	$(Q)PARALLEL_JOBS=$(PARALLEL_JOBS) \
+		PATCHELF=patchelf \
 		PER_PACKAGE_DIR=$(PER_PACKAGE_DIR) \
 		$(TOPDIR)/support/scripts/fix-rpath staging
 	$(call ppd-fixup-paths,$(BASE_DIR))
@@ -787,6 +789,7 @@ endif
 
 	@$(call MESSAGE,"Sanitizing RPATH in target tree")
 	PARALLEL_JOBS=$(PARALLEL_JOBS) \
+		PATCHELF=patchelf \
 		PER_PACKAGE_DIR=$(PER_PACKAGE_DIR) \
 		$(TOPDIR)/support/scripts/fix-rpath target
 
